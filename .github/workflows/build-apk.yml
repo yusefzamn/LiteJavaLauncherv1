@@ -25,7 +25,7 @@ jobs:
           gradle-version: '8.4'
 
       - name: Extract project
-        run: unzip -o LiteJavaLauncher-v1.2-build-ready.zip
+        run: unzip -o LiteJavaLauncher-v1.5-auto-runtime.zip
 
       - name: Build APK
         working-directory: LiteJavaLauncher
