@@ -1,14 +1,15 @@
 
-name: Build LiteJava APK
+name: LiteJava Launcher v1.5.1 APK
 
 on:
-  workflow_dispatch:
   push:
-    branches: [main, master]
+    branches: [ main, master ]
+  workflow_dispatch:
 
 jobs:
   build:
     runs-on: ubuntu-latest
+
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -16,23 +17,24 @@ jobs:
       - name: Setup Java
         uses: actions/setup-java@v4
         with:
-          distribution: temurin
           java-version: '17'
+          distribution: temurin
 
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v3
         with:
           gradle-version: '8.4'
 
-      - name: Extract project
-        run: unzip -o LiteJavaLauncher-v1.5-auto-runtime.zip
-
       - name: Build APK
-        working-directory: LiteJavaLauncher
         run: gradle assembleDebug
 
-      - name: Upload APK
+      - name: Rename APK
+        run: |
+          mkdir -p export
+          cp app/build/outputs/apk/debug/app-debug.apk export/LiteJavaLauncher-v1.5.1.apk
+
+      - name: Export APK
         uses: actions/upload-artifact@v4
         with:
-          name: LiteJavaLauncher-debug
-          path: LiteJavaLauncher/app/build/outputs/apk/debug/app-debug.apk
+          name: LiteJavaLauncher-v1.5.1
+          path: export/LiteJavaLauncher-v1.5.1.apk
